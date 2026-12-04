@@ -5,6 +5,9 @@
 # http://www.tutorials-raspberrypi.de/wp-content/uploads/scripts/hd44780_test.py
 
 
+#   Note from Ellis: This file remains unmodified from Ferre's code. Some of it doesn't seem to work completely, but you wont encounter
+#   any issues while playing.
+
 from time import sleep
 import gpiozero as GPIO
 
@@ -27,7 +30,8 @@ E_DELAY = 0.0005
 outputs = {}
 
 
-def output(pin, state):
+def output(pin, state):                                 #   Checks to see if the pin is in outputs. If it is, it turns it on or off depending on
+                                                        #   the arguments. If it isn't in outputs, returns error.
     global outputs
     if pin not in outputs:
         print(f'ERROR: Pin {pin} is not allocated')
@@ -38,7 +42,7 @@ def output(pin, state):
         outputs[pin].off()
 
 
-def cleanup():
+def cleanup():                                          #   Turns off all pins and closes them.
     global outputs
     if outputs == {}:
         return
@@ -48,7 +52,7 @@ def cleanup():
     outputs = {}
 
 
-def __lcd_send_byte__(bits, mode):
+def __lcd_send_byte__(bits, mode):                      #   Send a bit to the LCD display. Used to switch which line is being sent a message or help initialize the LCD.
     output(LCD_RS, mode)
     output(LCD_DATA4, bits & 0x10 == 0x10)
     output(LCD_DATA5, bits & 0x20 == 0x20)
@@ -70,7 +74,7 @@ def __lcd_send_byte__(bits, mode):
     sleep(E_DELAY)
 
 
-def display_init():
+def display_init():                             #   Initializes the GPIO pins connected to the LCD. Adds it to outputs
     # initialize
     global outputs
     outputs[LCD_E] = GPIO.LED(LCD_E)
@@ -89,7 +93,7 @@ def display_init():
     lcd_message(2, "")
 
 
-def lcd_message(line, message):
+def lcd_message(line, message):                #    Sends a message to the display on a certain line.
     if line == 1:
         __lcd_send_byte__(LCD_LINE_1, LCD_CMD)
     else:
@@ -101,7 +105,7 @@ def lcd_message(line, message):
         print(f"WARNING: Message line {line} exceeds {LCD_WIDTH} characters")
 
 
-def lcd_cleanup(final_message1="", final_message2=""):
+def lcd_cleanup(final_message1="", final_message2=""):      #   Clears the lcd and closes all output pins.
     lcd_message(1, final_message1)
     lcd_message(2, final_message2)
     cleanup()
