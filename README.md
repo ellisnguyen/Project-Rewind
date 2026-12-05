@@ -17,7 +17,7 @@ Project Rewind is a physical, Raspberry Pi 5 rhythm game project by Ellis Nguyen
 |Button|1|
 |Joystick (5 pin)|1|
 
-![Circuit Diagram](img/Circuit.png)
+![Circuit Diagram](img/CircuitD.png)
 Here, the Adafruit ADS 1115 is labeled as "ADC"
 
 ## Installing and Executing
